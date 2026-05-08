@@ -17,12 +17,15 @@
 
       :root {
         --bg-primary: #9cdec9;
-        --bg-secondary: #9cdec9;
-        --text-primary: #042e0a;
-        --text-secondary: #a0a0a0;
-        --accent-yellow: #0f6607;
-        --accent-red: #ff3333;
-        --border-color: #2e5d4a;
+        --bg-secondary: #d4f1e8;
+        --text-primary: #0d3b2e;
+        --text-secondary: #2e5d4a;
+        --accent-dark-green: #0f6607;
+        --accent-light-green: #5ba371;
+        --border-color: #6ba882;
+        --table-bg: #ffffff;
+        --hover-bg: #e8f5f0;
+        --gold-highlight: #ffd89b;
       }
 
       body {
@@ -31,23 +34,16 @@
         color: var(--text-primary);
         min-height: 100vh;
         padding: 2rem 1rem;
-        background-image: repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 2px,
-          rgba(255, 255, 255, 0.02) 2px,
-          rgba(255, 255, 255, 0.02) 4px
-        );
       }
 
       .container {
-        max-width: 1000px;
+        max-width: 1200px;
         margin: 0 auto;
       }
 
       header {
         margin-bottom: 3rem;
-        border-bottom: 2px solid var(--accent-yellow);
+        border-bottom: 3px solid var(--accent-dark-green);
         padding-bottom: 1.5rem;
         animation: slideDown 0.6s ease-out;
       }
@@ -56,11 +52,11 @@
         font-family: "Bebas Neue", sans-serif;
         font-size: 4rem;
         letter-spacing: 0.1em;
-        color: var(--accent-yellow);
+        color: var(--accent-dark-green);
         text-transform: uppercase;
         line-height: 0.9;
         margin-bottom: 0.5rem;
-        text-shadow: 3px 3px 0 rgba(255, 51, 51, 0.3);
+        text-shadow: 2px 2px 0 rgba(15, 102, 7, 0.2);
       }
 
       .subtitle {
@@ -74,7 +70,7 @@
         margin-bottom: 2rem;
         padding: 1rem;
         background: var(--bg-secondary);
-        border-left: 3px solid var(--accent-yellow);
+        border-left: 3px solid var(--accent-dark-green);
         font-size: 0.85rem;
         color: var(--text-secondary);
         animation: fadeIn 0.8s ease-out 0.2s backwards;
@@ -88,31 +84,45 @@
       }
 
       .error {
-        background: rgba(255, 51, 51, 0.1);
-        border: 2px solid var(--accent-red);
+        background: #ffe8e8;
+        border: 2px solid #cc0000;
         padding: 2rem;
         border-radius: 4px;
         margin: 2rem 0;
       }
 
       .error h2 {
-        color: var(--accent-red);
+        color: #cc0000;
         margin-bottom: 1rem;
         font-family: "Bebas Neue", sans-serif;
         font-size: 2rem;
       }
 
-      .standings-table {
-        width: 100%;
-        border-collapse: collapse;
-        background: var(--bg-secondary);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      .league-section {
+        margin-bottom: 3rem;
         animation: fadeIn 1s ease-out 0.4s backwards;
       }
 
+      .league-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2.5rem;
+        color: var(--accent-dark-green);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--accent-light-green);
+        letter-spacing: 0.1em;
+      }
+
+      .standings-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--table-bg);
+        box-shadow: 0 2px 10px rgba(13, 59, 46, 0.15);
+        border: 1px solid var(--border-color);
+      }
+
       .standings-table thead {
-        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
-        border-bottom: 3px solid var(--accent-yellow);
+        background: var(--accent-dark-green);
       }
 
       .standings-table th {
@@ -121,7 +131,7 @@
         font-family: "Bebas Neue", sans-serif;
         font-size: 1.3rem;
         letter-spacing: 0.1em;
-        color: var(--accent-yellow);
+        color: #ffffff;
         text-transform: uppercase;
       }
 
@@ -135,25 +145,30 @@
       }
 
       .standings-table tbody tr:hover {
-        background: rgba(255, 215, 0, 0.05);
+        background: var(--hover-bg);
         transform: translateX(4px);
       }
 
       .standings-table tbody tr:nth-child(1) {
-        background: rgba(255, 215, 0, 0.08);
+        background: var(--gold-highlight);
+      }
+
+      .standings-table tbody tr:nth-child(1):hover {
+        background: #ffd270;
       }
 
       .standings-table tbody tr:nth-child(2) {
-        background: rgba(192, 192, 192, 0.05);
+        background: #e8f5f0;
       }
 
       .standings-table tbody tr:nth-child(3) {
-        background: rgba(205, 127, 50, 0.05);
+        background: #f0f7f4;
       }
 
       .standings-table td {
         padding: 1rem;
         font-size: 0.95rem;
+        color: var(--text-primary);
       }
 
       .standings-table td.center {
@@ -163,7 +178,7 @@
       .position {
         font-family: "Bebas Neue", sans-serif;
         font-size: 1.8rem;
-        color: var(--accent-yellow);
+        color: var(--accent-dark-green);
         width: 60px;
         font-weight: bold;
       }
@@ -171,12 +186,13 @@
       .rider-name {
         font-weight: 700;
         font-size: 1.05rem;
+        color: var(--text-primary);
       }
 
       .points {
         font-family: "Bebas Neue", sans-serif;
         font-size: 1.5rem;
-        color: var(--text-primary);
+        color: var(--accent-dark-green);
         font-weight: bold;
       }
 
@@ -211,6 +227,10 @@
           font-size: 2.5rem;
         }
 
+        .league-title {
+          font-size: 2rem;
+        }
+
         .standings-table th,
         .standings-table td {
           padding: 0.8rem 0.5rem;
@@ -238,7 +258,7 @@
 
       .instructions h2 {
         font-family: "Bebas Neue", sans-serif;
-        color: var(--accent-yellow);
+        color: var(--accent-dark-green);
         margin-bottom: 1rem;
         font-size: 1.8rem;
       }
@@ -250,11 +270,12 @@
       }
 
       .instructions code {
-        background: var(--bg-primary);
+        background: var(--table-bg);
         padding: 0.2rem 0.5rem;
         border-radius: 3px;
-        color: var(--accent-yellow);
+        color: var(--accent-dark-green);
         font-family: "Courier Prime", monospace;
+        border: 1px solid var(--border-color);
       }
     </style>
   </head>
@@ -277,12 +298,10 @@
         <h2>Setup Instructions</h2>
         <p><strong>1. Create your Google Sheet with this structure:</strong></p>
         <p>
-          Column A: Rider Name | Columns B-F: Race dates as headers, points as
-          values
+          Column A: Rider Name | Column B: League (A or B) | Columns C-G: Race dates as headers, points as values
         </p>
         <p>
-          Example: A1: "Rider Name", B1: "Race 1 - 15/01", C1: "Race 2 - 22/01",
-          etc.
+          Example: A1: "Rider Name", B1: "League", C1: "Race 1 - 15/01", D1: "Race 2 - 22/01", etc.
         </p>
 
         <p><strong>2. Publish your sheet:</strong></p>
@@ -331,8 +350,9 @@
           return;
         }
 
-        // Build array of riders with their data
-        const riders = [];
+        // Build arrays for A and B league riders
+        const leagueA = [];
+        const leagueB = [];
 
         // Process data rows (skip header row 0)
         for (let i = 1; i < rows.length; i++) {
@@ -342,13 +362,15 @@
           if (!cells || cells.length === 0) continue;
 
           const riderName = cells[0]?.v || "";
+          const league = cells[1]?.v || "";
+          
           if (!riderName) continue;
 
-          // Calculate total points from columns B-F (indices 1-5)
+          // Calculate total points from columns C-G (indices 2-6)
           let totalPoints = 0;
           let racesCompleted = 0;
 
-          for (let j = 1; j <= 5 && j < cells.length; j++) {
+          for (let j = 2; j <= 6 && j < cells.length; j++) {
             const points = cells[j]?.v || 0;
             if (points > 0) {
               totalPoints += points;
@@ -356,70 +378,102 @@
             }
           }
 
-          riders.push({
+          const riderData = {
             name: riderName,
             races: racesCompleted,
             points: totalPoints,
-          });
+          };
+
+          // Add to appropriate league
+          if (league === 'A') {
+            leagueA.push(riderData);
+          } else if (league === 'B') {
+            leagueB.push(riderData);
+          }
         }
 
-        // Sort by points (descending), then by races (ascending as tiebreaker)
-        riders.sort((a, b) => {
+        // Sort both leagues by points (descending), then by races (ascending as tiebreaker)
+        const sortRiders = (a, b) => {
           if (b.points !== a.points) {
             return b.points - a.points;
           }
           return a.races - b.races;
-        });
+        };
 
-        // Generate HTML table
+        leagueA.sort(sortRiders);
+        leagueB.sort(sortRiders);
+
+        // Generate HTML for both tables
+        let html = '';
+
+        if (leagueA.length > 0) {
+          html += generateLeagueTable('A', leagueA);
+        }
+
+        if (leagueB.length > 0) {
+          html += generateLeagueTable('B', leagueB);
+        }
+
+        if (leagueA.length === 0 && leagueB.length === 0) {
+          html = '<div class="loading">No data available</div>';
+        }
+
+        document.getElementById("content").innerHTML = html;
+      }
+
+      function generateLeagueTable(leagueName, riders) {
         let html = `
-                <table class="standings-table">
-                    <thead>
-                        <tr>
-                            <th class="center">Pos</th>
-                            <th>Rider</th>
-                            <th class="center">Races</th>
-                            <th class="center">Points</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-            `;
+          <div class="league-section">
+            <h2 class="league-title">League ${leagueName}</h2>
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th class="center">Pos</th>
+                  <th>Rider</th>
+                  <th class="center">Races</th>
+                  <th class="center">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
 
         riders.forEach((rider, index) => {
           html += `
-                    <tr>
-                        <td class="position center">${index + 1}</td>
-                        <td class="rider-name">${rider.name}</td>
-                        <td class="races center">${rider.races}</td>
-                        <td class="points center">${rider.points}</td>
-                    </tr>
-                `;
+            <tr>
+              <td class="position center">${index + 1}</td>
+              <td class="rider-name">${rider.name}</td>
+              <td class="races center">${rider.races}</td>
+              <td class="points center">${rider.points}</td>
+            </tr>
+          `;
         });
 
         html += `
-                    </tbody>
-                </table>
-            `;
+              </tbody>
+            </table>
+          </div>
+        `;
 
-        document.getElementById("content").innerHTML = html;
+        return html;
       }
 
       function displayError(error) {
         console.error("Error fetching standings:", error);
         document.getElementById("content").innerHTML = `
-                <div class="error">
-                    <h2>Unable to Load Standings</h2>
-                    <p>Make sure you've:</p>
-                    <ul>
-                        <li>Replaced YOUR_SHEET_ID with your actual Google Sheet ID</li>
-                        <li>Published your Google Sheet to the web</li>
-                        <li>Named your results sheet "Results"</li>
-                    </ul>
-                    <p style="margin-top: 1rem; font-size: 0.85rem; color: #666;">
-                        Error: ${error.message}
-                    </p>
-                </div>
-            `;
+          <div class="error">
+            <h2>Unable to Load Standings</h2>
+            <p>Make sure you've:</p>
+            <ul>
+              <li>Replaced YOUR_SHEET_ID with your actual Google Sheet ID</li>
+              <li>Published your Google Sheet to the web</li>
+              <li>Named your results sheet "Results"</li>
+              <li>Column A: Rider Name, Column B: League (A or B)</li>
+            </ul>
+            <p style="margin-top: 1rem; font-size: 0.85rem; color: #666;">
+              Error: ${error.message}
+            </p>
+          </div>
+        `;
       }
 
       function updateTimestamp() {
