@@ -369,8 +369,9 @@
           // Calculate total points from columns C-G (indices 2-6)
           let totalPoints = 0;
           let racesCompleted = 0;
+          let max_number_of_rounds = 9;
 
-          for (let j = 2; j <= 7 && j < cells.length; j++) {
+          for (let j = 2; j <= max_number_of_rounds && j < cells.length; j++) {
             const points = cells[j]?.v || 0;
             if (points > 0) {
               totalPoints += points;
